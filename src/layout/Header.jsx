@@ -20,14 +20,14 @@ export default function Header() {
             <div className="hidden md:flex justify-between items-center bg-dark text-white text-sm font-bold px-8 py-3">
         <div className="flex items-center gap-6">
           <span className="flex items-center gap-2">
-            <Phone size={16} /> (225) 555-0118
+            <Phone size={16} /> (534) 032-9626
           </span>
           <span className="flex items-center gap-2">
-            <Mail size={16} /> michelle.rivera@example.com
+            <Mail size={14} /> melissukaya2004@gmail.com
           </span>
         </div>
-        <p>Follow Us and get a chance to win 80% off</p>
-        <p>Follow Us :</p>
+        <p>Welcome back!</p>
+        <p>Follow us:</p>
       </div>
 
         <div className="flex justify-between items-center px-6 py-5 md:px-8">
