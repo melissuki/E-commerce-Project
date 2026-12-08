@@ -25,7 +25,7 @@ export default function EditorsPick() {
       <div className="flex flex-col items-center gap-12 w-full max-w-5xl px-10 py-20">
         <div className="flex flex-col items-center gap-3 text-center">
           <h3 className="text-2xl font-bold text-dark">EDITOR&apos;S PICK</h3>
-          <p className="text-sm text-muted">Problems trying to resolve the conflict between</p>
+          <p className="text-sm text-muted">Dünyanın en iyi e-commerce sitesi</p>
         </div>
 
         <div className="flex flex-col md:flex-row gap-8 w-full">
