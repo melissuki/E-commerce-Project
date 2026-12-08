@@ -62,14 +62,14 @@ export default function Footer() {
                 Subscribe
               </button>
             </form>
-            <p className="text-xs text-muted">Lore imp sum dolor Amit</p>
+            <p className="text-xs text-muted">Üye olup kampanyalardan ilk önce sen haberdar olabilirsin!</p>
           </div>
         </div>
       </div>
 
       <div className="flex justify-center bg-light">
         <p className="w-full max-w-6xl px-8 py-6 text-sm font-bold text-muted text-center md:text-left">
-          Made With Love By Finland All Right Reserved
+          Made With Love By melissuki All Right Reserved
         </p>
       </div>
         </footer>
