@@ -1,3 +1,9 @@
+import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
+import ShopCategories from '../components/ShopCategories';
+import FilterRow from '../components/FilterRow';
+
+
 export default function ShopPage() {
 
     return (
@@ -15,6 +21,9 @@ export default function ShopPage() {
           </nav>
         </div>
       </section>
+
+      <ShopCategories />
+      <FilterRow />
         </div>
     );
 }
