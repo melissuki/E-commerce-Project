@@ -42,3 +42,5 @@ export const shopProducts = shopImages.map((image, index) => ({
   price: 6.48,
   colors: ['bg-primary', 'bg-secondary', 'bg-orange', 'bg-dark'],
 }));
+
+export const allProducts = [...bestsellerProducts, ...shopProducts];

@@ -5,11 +5,11 @@ export default function ProductCard({ product, imageHeight = 'h-[427px]' }) {
 
   return (
     <Link to={`/product/${id}`} className="flex flex-col w-full max-w-[348px] md:w-[239px] bg-white group">
-      <div className="w-full h-[427px] overflow-hidden">
+      <div className={`w-full ${imageHeight} overflow-hidden`}>
         <img
           src={image}
           alt={title}
-          className={`w-full ${imageHeight} overflow-hidden`}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
 
