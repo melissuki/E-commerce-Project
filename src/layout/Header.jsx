@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { Search, ShoppingCart, Heart, Menu, X, User, Phone, Mail } from 'lucide-react';
 
 
@@ -37,9 +37,11 @@ export default function Header() {
 
         <nav className="hidden md:flex items-center gap-5 text-sm font-bold text-muted">
           {menuLinks.map((link) => (
-            <Link key={link.to} to={link.to} className="hover:text-primary">
+            <NavLink key={link.to} to={link.to} exact={link.to === '/'}
+              className="hover:text-primary"
+              activeClassName="text-dark">
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
@@ -64,9 +66,11 @@ export default function Header() {
       {isMenuOpen && (
         <nav className="flex md:hidden flex-col items-center gap-8 py-10 text-3xl text-muted">
           {menuLinks.map((link) => (
-            <Link key={link.to} to={link.to} onClick={() => setIsMenuOpen(false)}>
+            <NavLink key={link.to} to={link.to} exact={link.to === '/'}
+              activeClassName="text-dark"
+              onClick={() => setIsMenuOpen(false)}>
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
       )}
