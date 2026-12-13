@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, imageHeight = 'h-[427px]' }) {
   const { id, image, title, department, oldPrice, price, colors } = product;
 
   return (
@@ -9,7 +9,7 @@ export default function ProductCard({ product }) {
         <img
           src={image}
           alt={title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`w-full ${imageHeight} overflow-hidden`}
         />
       </div>
 

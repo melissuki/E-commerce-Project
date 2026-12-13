@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import ShopCategories from '../components/ShopCategories';
 import FilterRow from '../components/FilterRow';
+import ShopProducts from '../components/ShopProducts';
+import Clients from '../components/Clients';
 
 
 export default function ShopPage() {
@@ -24,6 +26,8 @@ export default function ShopPage() {
 
       <ShopCategories />
       <FilterRow />
+      <ShopProducts />
+      <Clients />
         </div>
     );
 }
