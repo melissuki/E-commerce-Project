@@ -10,6 +10,8 @@ import ScrollToTop from './components/ScrollToTop';
 import ContactPage from './pages/ContactPage';
 import TeamPage from './pages/TeamPage';
 import AboutPage from './pages/AboutPage';
+import SignupPage from './pages/SignupPage';
+import { ToastContainer } from 'react-toastify';
 
 
 function App() {
@@ -27,9 +29,11 @@ function App() {
             <Route path="/contact" component={ContactPage}/>
             <Route path="/team" component={TeamPage}/>
             <Route path="/about" component={AboutPage}/>
+            <Route path="/signup" component={SignupPage}/>
           </Switch>
         </PageContent>
         <Footer />
+        <ToastContainer position='top-right' autoClose={5000}/>
     </div>
   )
 }

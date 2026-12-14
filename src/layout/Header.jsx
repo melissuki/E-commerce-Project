@@ -46,9 +46,16 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-6 text-sm font-bold text-primary">
-          <Link to="/login" className="flex items-center gap-1">
-            <User size={16} /> Login / Register
-          </Link>
+          <div className="flex items-center gap-1">
+            <User size={16} />
+            <Link to="/login" className="hover:underline">
+              Login
+            </Link>
+            /
+            <Link to="/signup" className="hover:underline">
+              Register
+            </Link>
+          </div>
           <Search size={16} className="cursor-pointer" />
           <ShoppingCart size={16} className="cursor-pointer" />
           <Heart size={16} className="cursor-pointer" />
