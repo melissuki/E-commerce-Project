@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useForm, useWatch } from 'react-hook-form';
 import { useHistory } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { LoaderCircle } from 'lucide-react';
 import api from '../api/api';
+import { fetchRolesIfNeeded } from "../store/actions/clientActions";
 
 const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,7 +27,8 @@ function FormField({ label, error, children }) {
 
 export default function SignupPage() {
   const history = useHistory();
-  const [roles, setRoles] = useState([]);
+  const dispatch = useDispatch();
+  const roles = useSelector((state) => state.client.roles);
   const [serverError, setServerError] = useState('');
 
   const {
@@ -38,11 +41,8 @@ export default function SignupPage() {
   } = useForm({ mode: 'onBlur' });
 
    useEffect(() => {
-    api
-      .get('/roles')
-      .then((response) => setRoles(response.data))
-      .catch(() => toast.error('Roller yüklenemedi, sayfayı yenileyin.'));
-  }, []);
+    dispatch(fetchRolesIfNeeded()).catch(() => toast.error('Roller yüklenemedi, sayfayı yenileyin.'));
+   }, [dispatch]);
 
   useEffect(() => {
     const customerRole = roles.find((role) => role.code === 'customer');
