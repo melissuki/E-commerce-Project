@@ -17,3 +17,23 @@ export const fetchRolesIfNeeded = () => async (dispatchEvent, getState) => {
     const response = await api.get('/roles');
     dispatchEvent(setRoles(response.data));
 }
+
+export const loginUser = (credentials, rememberMe) => async (dispatch) => {
+    const response = await api.post('/login', credentials);
+    const { token, ...user } = response.data;
+
+    dispatch(setUser(user));
+    api.defaults.headers.common.Authorization = token;
+
+    if(rememberMe) {
+        localStorage.setItem('token', token);
+    }
+
+    return user;
+};
+
+export const logoutUser =() => (dispatch) => {
+    dispatch(setUser({}));
+    localStorage.removeItem('token');
+    delete api.defaults.headers.common.Authorization;
+};

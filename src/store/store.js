@@ -8,7 +8,7 @@ import shoppingCartReducer from './reducers/shoppingCartReducer';
 const rootReducer = combineReducers({
     client: clientReducer,
     product: productReducer,
-    ShoppingCart: shoppingCartReducer,
+    shoppingCart: shoppingCartReducer,
 });
 
 const logger = createLogger({ collapsed: true });
