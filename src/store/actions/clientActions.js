@@ -52,8 +52,11 @@ export const verifyToken = () => async (dispatch) => {
         dispatch(setUser(user));
         localStorage.setItem('token', newToken);
         api.defaults.headers.common.Authorization = newToken;
-    } catch {
-        localStorage.removeItem('token');
-        delete api.defaults.headers.common.Authorization;
-    }
+    } catch (error) {
+        const status = error.response?.status;
+        if(status === 401 || status === 403) {
+            localStorage.removeItem('token');
+            delete api.defaults.headers.common.Authorization;
+        }
+         }
 };

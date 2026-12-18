@@ -1,37 +1,35 @@
 import { Link } from 'react-router-dom';
-import shop1 from '../assets/shop/shop-1.jpg';
-import shop2 from '../assets/shop/shop-2.jpg';
-import shop3 from '../assets/shop/shop-3.jpg';
-import shop4 from '../assets/shop/shop-4.jpg';
-import shop5 from '../assets/shop/shop-5.jpg';
+import { useSelector } from 'react-redux';
+import { Star } from 'lucide-react';
+import { getCategoryPath } from '../utils/categoryPath';
 
-const categories = [
-  { id: 1, title: 'CLOTHS', itemCount: 5, image: shop1 },
-  { id: 2, title: 'CLOTHS', itemCount: 5, image: shop2 },
-  { id: 3, title: 'CLOTHS', itemCount: 5, image: shop3 },
-  { id: 4, title: 'CLOTHS', itemCount: 5, image: shop4 },
-  { id: 5, title: 'CLOTHS', itemCount: 5, image: shop5 },
-];
 
 export default function ShopCategories() {
+
+  const categories = useSelector((state) => state.product.categories);
+  const topCategories = [...categories].sort((a,b) => b.rating - a.rating).slice(0,5);
+
   return (
     <section className="flex justify-center bg-light">
       <div className="flex flex-col md:flex-row gap-4 w-full max-w-6xl px-10 pb-12">
-        {categories.map((category) => (
+        {topCategories.map((category) => (
           <Link
             key={category.id}
-            to="/shop"
+            to={getCategoryPath(category)}
             className="relative flex flex-col items-center justify-center gap-2.5 h-[300px] md:h-[223px] md:flex-1 overflow-hidden text-white group"
           >
             <img
-              src={category.image}
+              src={category.img}
               alt={category.title}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
             />
             <div className="absolute inset-0 bg-black/25"></div>
 
             <h5 className="relative text-base font-bold">{category.title}</h5>
-            <p className="relative text-sm">{category.itemCount} Items</p>
+            <p className="relative text-sm">
+              <Star size={14} fill="currentColor" />{category.rating}
+              <span className='ml-1'> {category.gender === 'k' ? 'Kadın' : 'Erkek'} </span>
+              </p>
           </Link>
         ))}
       </div>
