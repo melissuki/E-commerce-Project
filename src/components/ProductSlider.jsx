@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
@@ -34,7 +35,12 @@ export default function ProductSlider() {
                 </p>
                 <div className="flex flex-col md:flex-row items-center gap-8">
                   <span className="text-2xl font-bold">${slide.price.toFixed(2)}</span>
-                  <button className="bg-success text-sm font-bold px-10 py-4 rounded">ADD TO CART</button>
+                  <Link
+                    to="/shop"
+                    className="bg-success hover:bg-white hover:text-secondary transition-colors duration-300 text-sm font-bold px-10 py-4 rounded"
+                  >
+                    ADD TO CART
+                  </Link>
                 </div>
               </div>
 

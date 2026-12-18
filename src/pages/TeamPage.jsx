@@ -57,7 +57,11 @@ export default function TeamPage() {
         <p className="text-sm text-muted max-w-md">
           Met minim Mollie non desert Alamo est sit cliquey dolor do met sent. RELIT official consequent.
         </p>
-        <button className="bg-primary text-white text-sm font-bold px-10 py-4 rounded">Try it free now</button>
+        <button>
+          <Link to="/signup"
+          className='bg-primary hover:bg-success transition-colors duration-300 hover:shadow-lg text-white text-sm font-bold px-10 py-4 rounded'
+          >Try it free now</Link>
+          </button>
         <SocialIcons size={30} />
       </section>
     </div>

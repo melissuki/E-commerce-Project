@@ -2,6 +2,7 @@ import { Phone, MapPin, Send, ArrowDown } from 'lucide-react';
 import SocialIcons from '../components/SocialIcons';
 import familyImg from '../assets/contact/contact-1.png';
 import { toast } from 'react-toastify';
+import ContactForm from '../components/ContactForm';
 
 const offices = [
   { id: 1, Icon: Phone, dark: false },
@@ -10,6 +11,10 @@ const offices = [
 ];
 
 export default function ContactPage() {
+  const scrollToForm = () => {
+    document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <div className="flex flex-col">
       
@@ -56,7 +61,7 @@ export default function ContactPage() {
                 </div>
                 <h5 className="text-base font-bold">Get Support</h5>
                 <button 
-                onClick={() => toast.success('En kısa sürede sizinle iletişime geçeceğiz.')}
+                onClick={scrollToForm}
                 className="border border-primary text-primary text-sm font-bold px-8 py-4 rounded-full hover:bg-primary hover:text-white">
                   Submit Request
                 </button>
@@ -74,6 +79,7 @@ export default function ContactPage() {
         onClick={() => toast.info('Ücretsiz deneme yakında...')}
         className="bg-primary text-white text-sm font-bold px-10 py-4 rounded">Try it free now</button>
       </section>
+      <ContactForm />
     </div>
   );
 }
