@@ -4,10 +4,10 @@ import descriptionImg from '../assets/product-detail/product-detail-4.jpg';
 
 const tabs = ['Description', 'Additional Information', 'Reviews'];
 const listItems = [
-  'The best E-commerce site in the world!',
-  'The best E-commerce site in the world!',
-  'The best E-commerce site in the world!',
-  'The best E-commerce site in the world!',
+  'Premium quality fabric',
+  'Comfortable fit for everyday wear',
+  'Free shipping on orders over $50',
+  'Easy returns within 30 days',
 ];
 const paragraph =
   'Met minim Mollie non desert Alamo est sit cliquey dolor do met sent. RELIT official consequent door ENIM RELIT Mollie. Excitation venial consequent sent nostrum met.';
@@ -38,13 +38,13 @@ export default function ProductTabs() {
             <img src={descriptionImg} alt="Description" className="w-full md:w-[316px] h-[372px] object-cover rounded" />
 
             <div className="flex flex-col gap-8 md:flex-1">
-              <h3 className="text-2xl font-bold text-dark">hello world</h3>
+              <h3 className="text-2xl font-bold text-dark">Product Details</h3>
               <p className="text-sm text-muted">{paragraph}</p>
               <p className="text-sm text-muted">{paragraph}</p>
             </div>
 
             <div className="flex flex-col gap-6 md:flex-1">
-              <h3 className="text-2xl font-bold text-dark">helo world</h3>
+              <h3 className="text-2xl font-bold text-dark">Why You Will Love It</h3>
               <ul className="flex flex-col gap-3">
                 {listItems.map((item, index) => (
                   <li key={index} className="flex items-center gap-4 text-sm font-bold text-muted">

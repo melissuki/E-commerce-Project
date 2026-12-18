@@ -43,6 +43,13 @@ function App() {
             <Route path="/about" component={AboutPage}/>
             <Route path="/signup" component={SignupPage}/>
             <Route path="/login" component={LoginPage}/>
+            <Route>
+              <div className='flex flex-col items-center gap-6 py-32'>
+                <h2 className='text-4xl font-bold text-dark'>404</h2>
+                <p className='text-muted'>Aradığın sayfa bulunamadı</p>
+
+              </div>
+            </Route>
           </Switch>
         </PageContent>
         <Footer />
