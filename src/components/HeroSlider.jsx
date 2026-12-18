@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
@@ -52,9 +53,12 @@ export default function HeroSlider(){
                 <h5 className="text-base font-bold">{slide.season}</h5>
                 <h1 className="text-4xl md:text-6xl font-bold max-w-md">{slide.title}</h1>
                 <p className="text-xl max-w-sm">{slide.text}</p>
-                <button className="bg-success text-white text-2xl font-bold px-10 py-4 rounded">
-                  SHOP NOW
-                </button>
+                <Link
+                  to="/shop"
+                  className='bg-success hover:bg-secondary transition-colors duration-300 text-white text-2xl font-bold px-10 py-4 rounded'
+                >
+                SHOP NOW
+                </Link>
               </div>
             </div>
           </SwiperSlide>
