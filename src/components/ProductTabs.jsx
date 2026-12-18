@@ -4,10 +4,10 @@ import descriptionImg from '../assets/product-detail/product-detail-4.jpg';
 
 const tabs = ['Description', 'Additional Information', 'Reviews'];
 const listItems = [
-  'selam',
-  'selam',
-  'selam',
-  'selam',
+  'The best E-commerce site in the world!',
+  'The best E-commerce site in the world!',
+  'The best E-commerce site in the world!',
+  'The best E-commerce site in the world!',
 ];
 const paragraph =
   'Met minim Mollie non desert Alamo est sit cliquey dolor do met sent. RELIT official consequent door ENIM RELIT Mollie. Excitation venial consequent sent nostrum met.';
