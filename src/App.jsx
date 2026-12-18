@@ -12,6 +12,7 @@ import TeamPage from './pages/TeamPage';
 import AboutPage from './pages/AboutPage';
 import SignupPage from './pages/SignupPage';
 import { ToastContainer } from 'react-toastify';
+import LoginPage from './pages/LoginPage';
 
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
             <Route path="/team" component={TeamPage}/>
             <Route path="/about" component={AboutPage}/>
             <Route path="/signup" component={SignupPage}/>
+            <Route path="/login" component={LoginPage}/>
           </Switch>
         </PageContent>
         <Footer />

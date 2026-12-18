@@ -1,6 +1,9 @@
 import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
-import { Search, ShoppingCart, Heart, Menu, X, User, Phone, Mail } from 'lucide-react';
+import { Search, ShoppingCart, Heart, Menu, X, User, Phone, Mail, LogOut } from 'lucide-react';
+import Gravatar from '../components/Gravatar';
+import { logoutUser } from '../store/actions/clientActions';
 
 
 const menuLinks = [
@@ -14,6 +17,9 @@ const menuLinks = [
 export default function Header() {
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const user = useSelector((state) => state.client.user);
+    const dispatch = useDispatch();
+    const isLoggedIn = Boolean(user.email);
 
     return (
         <header className='flex flex-col w-full bg-white'>
@@ -46,16 +52,26 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-6 text-sm font-bold text-primary">
-          <div className="flex items-center gap-1">
-            <User size={16} />
-            <Link to="/login" className="hover:underline">
-              Login
-            </Link>
-            /
-            <Link to="/signup" className="hover:underline">
-              Register
-            </Link>
-          </div>
+                    {isLoggedIn ? (
+            <div className="flex items-center gap-2">
+              <Gravatar email={user.email} size={28} />
+              <span className="text-dark">{user.name}</span>
+              <button onClick={() => dispatch(logoutUser())} aria-label="Çıkış yap" className="text-muted hover:text-danger">
+                <LogOut size={16} />
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-1">
+              <User size={16} />
+              <Link to="/login" className="hover:underline">
+                Login
+              </Link>
+              /
+              <Link to="/signup" className="hover:underline">
+                Register
+              </Link>
+            </div>
+          )}
           <Search size={16} className="cursor-pointer" />
           <ShoppingCart size={16} className="cursor-pointer" />
           <Heart size={16} className="cursor-pointer" />
