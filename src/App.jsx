@@ -1,5 +1,7 @@
 
 import { Switch, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import Header from './layout/Header';
 import PageContent from './layout/PageContent';
 import Footer from './layout/Footer';
@@ -13,9 +15,16 @@ import AboutPage from './pages/AboutPage';
 import SignupPage from './pages/SignupPage';
 import { ToastContainer } from 'react-toastify';
 import LoginPage from './pages/LoginPage';
+import { verifyToken } from './store/actions/clientActions';
 
 
 function App() {
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(verifyToken());
+  }, [dispatch]);
 
   return (
     <div className='flex flex-col min-h-screen'>

@@ -9,7 +9,7 @@ export default function FeaturedPosts() {
           <h6 className="text-sm font-bold text-primary">Practice Advice</h6>
           <h2 className="text-4xl font-bold text-dark">Featured Posts</h2>
           <p className="text-sm text-muted max-w-md">
-            Buraya ne yazıcam bilemedim
+            The best E-commerce site in the world!
           </p>
         </div>
 
