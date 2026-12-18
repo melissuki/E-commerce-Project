@@ -1,6 +1,7 @@
 import { Phone, MapPin, Send, ArrowDown } from 'lucide-react';
 import SocialIcons from '../components/SocialIcons';
 import familyImg from '../assets/contact/contact-1.png';
+import { toast } from 'react-toastify';
 
 const offices = [
   { id: 1, Icon: Phone, dark: false },
@@ -54,7 +55,9 @@ export default function ContactPage() {
                   <p>meliskaya527@gmail.com</p>
                 </div>
                 <h5 className="text-base font-bold">Get Support</h5>
-                <button className="border border-primary text-primary text-sm font-bold px-8 py-4 rounded-full hover:bg-primary hover:text-white">
+                <button 
+                onClick={() => toast.success('En kısa sürede sizinle iletişime geçeceğiz.')}
+                className="border border-primary text-primary text-sm font-bold px-8 py-4 rounded-full hover:bg-primary hover:text-white">
                   Submit Request
                 </button>
               </div>
@@ -67,7 +70,9 @@ export default function ContactPage() {
         <ArrowDown size={60} className="text-primary" />
         <h6 className="text-base font-bold text-dark">WE CAN'T WAIT TO MEET YOU</h6>
         <h2 className="text-6xl font-bold text-dark">Let&apos;s Talk</h2>
-        <button className="bg-primary text-white text-sm font-bold px-10 py-4 rounded">Try it free now</button>
+        <button 
+        onClick={() => toast.info('Ücretsiz deneme yakında...')}
+        className="bg-primary text-white text-sm font-bold px-10 py-4 rounded">Try it free now</button>
       </section>
     </div>
   );
