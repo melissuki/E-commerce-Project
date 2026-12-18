@@ -16,6 +16,7 @@ import SignupPage from './pages/SignupPage';
 import { ToastContainer } from 'react-toastify';
 import LoginPage from './pages/LoginPage';
 import { verifyToken } from './store/actions/clientActions';
+import { fetchCategoriesIfNeeded } from './store/actions/productActions';
 
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
 
   useEffect(() => {
     dispatch(verifyToken());
+    dispatch(fetchCategoriesIfNeeded());
   }, [dispatch]);
 
   return (
@@ -34,7 +36,7 @@ function App() {
         <PageContent>
           <Switch>
             <Route exact path="/" component={HomePage} />
-            <Route path="/shop" component={ShopPage} />
+            <Route path="/shop/:gender?/:categoryName?/:categoryId?" component={ShopPage} />
             <Route path="/product/:id" component={ProductDetailPage}/>
             <Route path="/contact" component={ContactPage}/>
             <Route path="/team" component={TeamPage}/>

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
-import { Search, ShoppingCart, Heart, Menu, X, User, Phone, Mail, LogOut } from 'lucide-react';
+import { Search, ShoppingCart, Heart, Menu, X, User, Phone, Mail, LogOut, ChevronDown } from 'lucide-react';
 import Gravatar from '../components/Gravatar';
 import { logoutUser } from '../store/actions/clientActions';
-
+import { getCategoryPath } from '../utils/categoryPath';
 
 const menuLinks = [
   { label: 'Home', to: '/' },
@@ -20,6 +20,9 @@ export default function Header() {
     const user = useSelector((state) => state.client.user);
     const dispatch = useDispatch();
     const isLoggedIn = Boolean(user.email);
+    const categories = useSelector((state) => state.product.categories);
+    const womenCategories = categories.filter((category) => category.gender === 'k');
+    const menCategories = categories.filter((category) => category.gender === 'e');
 
     return (
         <header className='flex flex-col w-full bg-white'>
@@ -42,13 +45,40 @@ export default function Header() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-5 text-sm font-bold text-muted">
-          {menuLinks.map((link) => (
-            <NavLink key={link.to} to={link.to} exact={link.to === '/'}
-              className="hover:text-primary"
-              activeClassName="text-dark">
-              {link.label}
-            </NavLink>
-          ))}
+          {menuLinks.map((link) => 
+            link.label === 'Shop' ? (
+              <div key={link.to} className="relative group">
+                <NavLink to={link.to} className="flex items-center gap-1 py-2 hover:text-primary" activeClassName="text-dark">
+                  {link.label} <ChevronDown size={14} />
+                </NavLink>
+
+                <div className="absolute left-0 top-full z-20 hidden group-hover:flex gap-12 bg-white shadow-lg rounded p-6">
+                  <div className="flex flex-col gap-3">
+                    <h5 className="text-dark">Kadın</h5>
+                    {womenCategories.map((category) => (
+                      <Link key={category.id} to={getCategoryPath(category)} className="font-normal whitespace-nowrap hover:text-primary">
+                        {category.title}
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <h5 className="text-dark">Erkek</h5>
+                    {menCategories.map((category) => (
+                      <Link key={category.id} to={getCategoryPath(category)} className="font-normal whitespace-nowrap hover:text-primary">
+                        {category.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <NavLink key={link.to} to={link.to} exact={link.to === '/'}
+                className="hover:text-primary"
+                activeClassName="text-dark">
+                {link.label}
+              </NavLink>
+            )
+          )}
         </nav>
 
         <div className="hidden md:flex items-center gap-6 text-sm font-bold text-primary">

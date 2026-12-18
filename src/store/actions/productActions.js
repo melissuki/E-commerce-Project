@@ -1,3 +1,5 @@
+import api from '../../api/api';
+
 export const SET_CATEGORIES = 'product/SET_CATEGORIES';
 export const SET_PRODUCT_LIST = 'product/SET_PRODUCT_LIST';
 export const SET_TOTAL = 'product/SET_TOTAL';
@@ -13,3 +15,12 @@ export const setFetchState = (fetchState) => ({ type: SET_FETCH_STATE, payload: 
 export const setLimit = (limit) => ({ type: SET_LIMIT, payload: limit });
 export const setOffset = (offset) => ({ type: SET_OFFSET, payload: offset });
 export const setFilter = (filter) => ({ type: SET_FILTER, payload: filter });
+
+export const fetchCategoriesIfNeeded = () => async (dispatch, getState) => {
+    const {categories} = getState().product;
+    if(categories.length > 0) return;
+
+    const response = await api.get('/categories');
+    dispatch(setCategories(response.data));
+
+}
