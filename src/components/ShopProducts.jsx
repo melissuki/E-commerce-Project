@@ -1,9 +1,8 @@
-import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { LoaderCircle } from 'lucide-react';
 import ProductCard from './ProductCard';
 import Pagination from './Pagination';
-import { fetchProducts } from '../store/actions/productActions';
+
 
 const toCardProduct = (product) => ({
   id: product.id,
@@ -14,12 +13,7 @@ const toCardProduct = (product) => ({
 });
 
 export default function ShopProducts() {
-  const dispatch = useDispatch();
   const { productList, fetchState } = useSelector((state) => state.product);
-
-  useEffect(() => {
-    dispatch(fetchProducts());
-  }, [dispatch]);
 
 
   return (
@@ -40,7 +34,11 @@ export default function ShopProducts() {
           </p>
         )}
 
-        {fetchState === 'FETCHED' && (
+                {fetchState === 'FETCHED' && productList.length === 0 && (
+          <p className="py-20 text-sm font-bold text-muted">Aradığın kriterlere uygun ürün bulunamadı.</p>
+        )}
+
+        {fetchState === 'FETCHED' && productList.length > 0 && (
           <>
           <div className='flex flex-wrap justify-center gap-[30px]'>
             {productList.map((product) => (

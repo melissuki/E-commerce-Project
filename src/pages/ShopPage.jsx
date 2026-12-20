@@ -1,12 +1,23 @@
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { Link, useParams } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import ShopCategories from '../components/ShopCategories';
 import FilterRow from '../components/FilterRow';
 import ShopProducts from '../components/ShopProducts';
 import Clients from '../components/Clients';
+import { fetchProducts } from '../store/actions/productActions';
 
 
 export default function ShopPage() {
+
+  const dispatch = useDispatch();
+  const { categoryId } = useParams();
+  const [options, setOptions] = useState({ filter: '', sort: ''});
+
+  useEffect(() => {
+    dispatch(fetchProducts({category: categoryId, filter: options.filter, sort: options.sort}));
+  }, [dispatch, categoryId, options]);
 
     return (
         <div className="flex flex-col">
@@ -25,7 +36,7 @@ export default function ShopPage() {
       </section>
 
       <ShopCategories />
-      <FilterRow />
+      <FilterRow onApply={setOptions} />
       <ShopProducts />
       <Clients />
         </div>

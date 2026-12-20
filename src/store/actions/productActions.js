@@ -24,16 +24,21 @@ export const fetchCategoriesIfNeeded = () => async (dispatch, getState) => {
     const response = await api.get('/categories');
     dispatch(setCategories(response.data));
 
-}
+};
 
-export const fetchProducts = () => async (dispatch) => {
+export const fetchProducts = ({ category, filter, sort } = {}) => async (dispatch) => {
     dispatch(setFetchState('FETCHING'));
     try {
-        const response = await api.get('/products');
+        const params = {};
+        if (category) params.category = category;
+        if (filter) params.filter = filter;
+        if (sort) params.sort = sort;
+        
+        const response = await api.get('/products', { params });
         dispatch(setProductList(response.data.products));
         dispatch(setTotal(response.data.total));
         dispatch(setFetchState('FETCHED'));
-    } catch (error) {
+    } catch(error) {
         console.error('Ürünler alınamadı:', error);
         dispatch(setFetchState('FAILED'));
     }
