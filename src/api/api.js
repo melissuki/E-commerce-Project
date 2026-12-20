@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'https://workintech-fe-ecommerce.onrender.com';
+const API_URL = 'https://workintech-ecommerce.onrender.com';
 
 const api = axios.create(
     {

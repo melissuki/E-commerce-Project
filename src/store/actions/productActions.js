@@ -1,3 +1,4 @@
+
 import api from '../../api/api';
 
 export const SET_CATEGORIES = 'product/SET_CATEGORIES';
@@ -24,3 +25,16 @@ export const fetchCategoriesIfNeeded = () => async (dispatch, getState) => {
     dispatch(setCategories(response.data));
 
 }
+
+export const fetchProducts = () => async (dispatch) => {
+    dispatch(setFetchState('FETCHING'));
+    try {
+        const response = await api.get('/products');
+        dispatch(setProductList(response.data.products));
+        dispatch(setTotal(response.data.total));
+        dispatch(setFetchState('FETCHED'));
+    } catch (error) {
+        console.error('Ürünler alınamadı:', error);
+        dispatch(setFetchState('FAILED'));
+    }
+};

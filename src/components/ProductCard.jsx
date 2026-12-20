@@ -18,15 +18,18 @@ export default function ProductCard({ product, imageHeight = 'h-[427px]' }) {
         <p className="text-sm font-bold text-muted">{department}</p>
 
         <div className="flex gap-1.5 px-1 py-1 text-base font-bold">
-          <span className="text-soft">${oldPrice.toFixed(2)}</span>
+          {oldPrice && <span className="text-soft">${oldPrice.toFixed(2)}</span>}
           <span className="text-secondary">${price.toFixed(2)}</span>
         </div>
 
-        <div className="flex gap-1.5">
-          {colors.map((color) => (
-            <span key={color} className={`w-4 h-4 rounded-full ${color}`}></span>
-          ))}
+        {colors && (
+          <div className="flex gap-1.5">
+            {colors.map((color) => (
+              <span key={color} className={`w-4 h-4 rounded-full ${color}`}></span>
+            ))}
+
         </div>
+        )}
       </div>
     </Link>
   );
