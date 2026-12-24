@@ -26,13 +26,15 @@ export const fetchCategoriesIfNeeded = () => async (dispatch, getState) => {
 
 };
 
-export const fetchProducts = ({ category, filter, sort } = {}) => async (dispatch) => {
+export const fetchProducts = ({ category, filter, sort, limit, offset } = {}) => async (dispatch) => {
     dispatch(setFetchState('FETCHING'));
     try {
         const params = {};
         if (category) params.category = category;
         if (filter) params.filter = filter;
         if (sort) params.sort = sort;
+        if (limit) params.limit = limit;
+        if (offset) params.offset = offset;
         
         const response = await api.get('/products', { params });
         dispatch(setProductList(response.data.products));

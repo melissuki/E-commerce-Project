@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import ShopCategories from '../components/ShopCategories';
@@ -13,11 +13,21 @@ export default function ShopPage() {
 
   const dispatch = useDispatch();
   const { categoryId } = useParams();
-  const [options, setOptions] = useState({ filter: '', sort: ''});
+  const limit = useSelector((state) => state.product.limit);
+  const [page, setPage] = useState(1);
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const [options, setOptions] = useState({ filter: '', sort: '' });
+  const handleApply = (newOptions) => {
+    setOptions(newOptions);
+    setPage(1);
+  }
 
   useEffect(() => {
-    dispatch(fetchProducts({category: categoryId, filter: options.filter, sort: options.sort}));
-  }, [dispatch, categoryId, options]);
+    dispatch(fetchProducts({category: categoryId, filter: options.filter, sort: options.sort, limit, offset: (page - 1) * limit,}));
+  }, [dispatch, categoryId, options, page, limit]);
 
     return (
         <div className="flex flex-col">
@@ -36,8 +46,8 @@ export default function ShopPage() {
       </section>
 
       <ShopCategories />
-      <FilterRow onApply={setOptions} />
-      <ShopProducts />
+      <FilterRow onApply={handleApply} />
+      <ShopProducts page={page} onPageChange={handlePageChange}/>
       <Clients />
         </div>
     );
