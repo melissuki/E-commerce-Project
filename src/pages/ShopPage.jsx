@@ -15,6 +15,12 @@ export default function ShopPage() {
   const { categoryId } = useParams();
   const limit = useSelector((state) => state.product.limit);
   const [page, setPage] = useState(1);
+
+    const [prevCategoryId, setPrevCategoryId] = useState(categoryId);
+  if (categoryId !== prevCategoryId) {
+    setPrevCategoryId(categoryId);
+    setPage(1);
+  }
   const handlePageChange = (newPage) => {
     setPage(newPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
