@@ -12,8 +12,8 @@ const toCardProduct = (product) => ({
   price: product.price,
 });
 
-export default function ShopProducts() {
-  const { productList, fetchState } = useSelector((state) => state.product);
+export default function ShopProducts({ page, onPageChange }) {
+  const { productList, fetchState, total, limit } = useSelector((state) => state.product);
 
 
   return (
@@ -51,7 +51,7 @@ export default function ShopProducts() {
           </>
         )}
 
-        <Pagination />
+        <Pagination currentPage={page} totalPages={Math.ceil(total / limit) } onPageChange={onPageChange}/>
       </div>
     </section>
   );
